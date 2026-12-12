@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#17151b">
+  <title>星と日々 — あなたの今日の星読み</title>
+  <style>
+    :root{--bg:#17151b;--panel:#211e26;--line:#393440;--text:#f5f0e8;--muted:#a49cab;--gold:#d8b778;--lilac:#b6a4d8;--serif:"Yu Mincho","Hiragino Mincho ProN",serif;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font-family:var(--sans);background:radial-gradient(ellipse at 50% -18%,#393044 0,transparent 45%),var(--bg)}button,input,select{font:inherit}button{cursor:pointer;color:inherit}.shell{max-width:980px;margin:auto;padding:24px 28px 52px}.top{display:flex;justify-content:space-between;align-items:center;padding:5px 0 20px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px}.brandmark{width:35px;height:35px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:20px}.brandname{font:500 15px var(--serif);letter-spacing:.12em}.date{font-size:12px;color:var(--muted)}.hero{text-align:center;padding:42px 8px 29px}.eyebrow{font-size:10px;color:var(--gold);letter-spacing:.22em;text-transform:uppercase}.hero h1{font:500 clamp(27px,4.6vw,40px) var(--serif);letter-spacing:.08em;margin:13px 0 9px}.hero p{font-size:13px;color:var(--muted);line-height:1.85;margin:0}.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:17px;align-items:start}.panel{border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,rgba(41,37,47,.96),rgba(31,29,35,.96));padding:23px}.paneltitle{font:500 17px var(--serif);margin:0 0 7px}.sub{font-size:11px;line-height:1.8;color:var(--muted);margin:0 0 18px}.birthform{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.field label{display:block;font-size:10px;color:#c9c0cc;margin:0 0 7px}.field select{min-width:92px;background:#19171d;border:1px solid #49434f;border-radius:9px;color:var(--text);padding:11px 12px;outline:none}.field select:focus{border-color:var(--gold)}.birthform .save{align-self:end}.button{border-radius:9px;padding:11px 15px;font-size:11px;transition:.2s}.primary{border:1px solid #e0c183;background:linear-gradient(120deg,#e0c183,#c3a568);color:#211b16;font-weight:700}.primary:hover{filter:brightness(1.07);transform:translateY(-1px)}.secondary{border:1px solid #504a55;background:transparent;color:#ddd4df}.secondary:hover{border-color:var(--gold);color:#f0d59f}.privacy{font-size:10px;color:#827c88;margin:10px 0 0}.profile{display:none;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid #4a414f;border-radius:11px;background:#19171d;margin-bottom:19px}.profile.show{display:flex}.profile .who{font:500 15px var(--serif);color:#f0dfbd}.profile .birthlabel{font-size:10px;color:var(--muted);margin-top:4px}.profile button{padding:7px 10px;font-size:10px}.topics{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px}.topic{border:1px solid #49434f;background:transparent;border-radius:99px;color:#d0c8d3;padding:8px 12px;font-size:11px}.topic.active,.topic:hover{border-color:var(--gold);background:#d8b77816;color:#f0d59f}.readbtn{width:100%;padding:13px}.moonbox{display:flex;align-items:center;gap:14px;padding:14px;border-radius:11px;border:1px solid var(--line);background:#19171d;margin-bottom:18px}.moon{width:46px;height:46px;flex:0 0 46px;border:1px solid #d7c494;border-radius:50%;display:grid;place-items:center;font-size:25px;color:#ead59d;background:radial-gradient(circle at 35% 35%,#51455d,#211e26 70%)}.moonlabel{font-size:9px;letter-spacing:.14em;color:var(--gold)}.moonname{font:500 15px var(--serif);margin-top:4px}.moonnote{font-size:10px;color:var(--muted);margin-top:3px}.result{display:none}.result.show{display:block;animation:rise .4s ease}@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}.resulthead{display:flex;align-items:center;gap:11px;padding-bottom:14px;border-bottom:1px solid var(--line)}.zodiac{font-size:29px;color:var(--gold)}.reslabel{font-size:9px;letter-spacing:.13em;color:var(--gold)}.restitle{font:500 17px var(--serif);margin-top:4px}.reading{font:13px/1.95 var(--serif);color:#e9e0e8;margin:15px 0}.insight{margin:12px 0;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#19171d}.insight b{display:block;font:9px var(--sans);letter-spacing:.1em;color:var(--gold);margin-bottom:5px}.insight span{font:11px/1.85 var(--serif);color:#ddd4df}.why{font-size:10px;line-height:1.8;color:#b8aebe;padding:10px 12px;background:#b6a4d80c;border-radius:9px}.why b{color:#cbbbe2;font-weight:500}.actiontip{margin-top:12px;padding:12px 13px;background:#d8b77812;border-left:2px solid var(--gold);border-radius:0 8px 8px 0;font:11px/1.85 var(--serif);color:#ecdfc8}.actiontip b{display:block;font:9px var(--sans);letter-spacing:.1em;color:var(--gold);margin-bottom:3px}.share{display:none;margin-top:12px;width:100%}.share.show{display:block}.explain{margin-top:13px;border-top:1px solid var(--line);padding-top:12px;color:#89828e;font-size:9px;line-height:1.8}.history{display:none;margin-top:16px}.history.show{display:block}.history h2{font:500 13px var(--serif);margin:0 0 10px}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{border:1px solid var(--line);border-radius:99px;padding:6px 9px;font-size:9px;color:#c5bbc9}.empty{text-align:center;color:#8f8995;font-size:11px;line-height:1.8;padding:38px 14px}.empty .spark{font-size:30px;color:var(--gold);opacity:.65;margin-bottom:8px}.footer{text-align:center;color:#79737e;font-size:9px;line-height:1.9;margin:20px auto 0;max-width:700px}.toast{position:fixed;left:50%;bottom:23px;transform:translate(-50%,16px);opacity:0;background:#302a34;border:1px solid #554a57;padding:10px 16px;border-radius:20px;font-size:11px;color:#f1e6d1;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:740px){.shell{padding:17px 14px 34px}.top{padding-bottom:15px}.hero{padding:32px 3px 23px}.hero p{font-size:11px}.grid{grid-template-columns:1fr}.panel{padding:19px}.birthform{gap:8px}.field select{min-width:84px}.date{font-size:10px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top"><div class="brand"><div class="brandmark">✧</div><div class="brandname">星と日々</div></div><div class="date" id="date"></div></header>
+    <section class="hero"><div class="eyebrow">Your personal daily horoscope</div><h1>あなたの星と、今日の空。</h1><p>誕生日からわかる星座と、今日の月の様子を重ねて<br>今日を過ごすヒントをお届けします。</p></section>
+    <div class="grid">
+      <section class="panel">
+        <h2 class="paneltitle">あなたの誕生日</h2><p class="sub">最初に一度だけ登録します。出生時刻や場所は不要です。</p>
+        <div class="profile" id="profile"><div><div class="who" id="profileSign"></div><div class="birthlabel" id="profileBirth"></div></div><button class="button secondary" id="editBirth">誕生日を変更</button></div>
+        <div class="birthform" id="birthForm"><div class="field"><label for="month">月</label><select id="month" aria-label="誕生月"></select></div><div class="field"><label for="day">日</label><select id="day" aria-label="誕生日"></select></div><button class="button primary save" id="saveBirth">星座を登録</button></div>
+        <p class="privacy" id="privacy">誕生日はこの端末のブラウザ内に保存されます。サーバーには送信しません。</p>
+        <div style="margin-top:22px"><h2 class="paneltitle">今日は何について知りたい？</h2><p class="sub" style="margin-bottom:10px">気になるテーマをひとつ選べます。選ばなくても占えます。</p><div class="topics" id="topics"><button class="topic active" data-topic="今日の全体運">今日の全体運</button><button class="topic" data-topic="恋愛">恋愛</button><button class="topic" data-topic="仕事">仕事</button><button class="topic" data-topic="人間関係">人間関係</button></div><button class="button primary readbtn" id="readBtn" disabled>誕生日を登録して星読みする</button></div>
+      </section>
+      <section class="panel">
+        <div class="moonbox"><div class="moon" id="moonSymbol">☾</div><div><div class="moonlabel">TODAY'S MOON · 概算</div><div class="moonname" id="moonName"></div><div class="moonnote" id="moonIllumination"></div></div></div>
+        <div class="empty" id="empty"><div class="spark">✧</div>誕生日を登録して、今日の星読みを始めましょう。</div>
+        <div class="result" id="result"><div class="resulthead"><div class="zodiac" id="zodiacSymbol"></div><div><div class="reslabel" id="resLabel"></div><div class="restitle" id="resTitle"></div></div></div><div class="insight"><b>星座の持ち味</b><span id="signTrait"></span></div><div class="insight"><b>今日の月相から</b><span id="moonInsight"></span></div><div class="insight"><b id="themeHeading">テーマ別の読み解き</b><span id="reading"></span></div><div class="why"><b>この読み解きについて</b><div id="whyText"></div></div><div class="actiontip"><b>今日の小さなヒント</b><span id="advice"></span></div><div class="insight"><b>自分への問い</b><span id="reflection"></span></div><button class="button secondary share" id="share">星読みカードをシェア／保存</button><div class="explain">誕生日から西洋占星術の太陽星座を判定し、暦から算出した今日の月相と、選んだテーマに沿う解釈を組み合わせています。</div></div>
+      </section>
+    </div>
+    <section class="panel history" id="history"><h2>最近の星読み</h2><div class="chips" id="historyList"></div></section>
+    <p class="footer">占いは気持ちを整理するためのエンターテインメントです。科学的な予測や診断ではありません。大切な判断はご自身で行ってください。</p>
+  </main><div class="toast" id="toast"></div>
+  <script>
+    const signs=[
+      {name:'山羊座',glyph:'♑',from:[12,22],to:[1,19],trait:'積み重ねを大切にし、目標に向けて着実に進む力',element:'地'},
+      {name:'水瓶座',glyph:'♒',from:[1,20],to:[2,18],trait:'独自の視点で考え、よりよい方法を見つける力',element:'風'},
+      {name:'魚座',glyph:'♓',from:[2,19],to:[3,20],trait:'人の気持ちを感じ取り、想像力を広げる力',element:'水'},
+      {name:'牡羊座',glyph:'♈',from:[3,21],to:[4,19],trait:'思い立ったことを行動に移す、まっすぐな力',element:'火'},
+      {name:'牡牛座',glyph:'♉',from:[4,20],to:[5,20],trait:'自分の感覚を信じ、心地よいものを育てる力',element:'地'},
+      {name:'双子座',glyph:'♊',from:[5,21],to:[6,21],trait:'好奇心を持って情報を集め、人とつなぐ力',element:'風'},
+      {name:'蟹座',glyph:'♋',from:[6,22],to:[7,22],trait:'身近な人を思いやり、安心できる場をつくる力',element:'水'},
+      {name:'獅子座',glyph:'♌',from:[7,23],to:[8,22],trait:'自分らしさを表現し、場を明るくする力',element:'火'},
+      {name:'乙女座',glyph:'♍',from:[8,23],to:[9,22],trait:'細かな変化に気づき、物事を整える力',element:'地'},
+      {name:'天秤座',glyph:'♎',from:[9,23],to:[10,23],trait:'人の立場を見ながら、心地よい調和を探す力',element:'風'},
+      {name:'蠍座',glyph:'♏',from:[10,24],to:[11,22],trait:'大切なことに深く向き合い、粘り強く探る力',element:'水'},
+      {name:'射手座',glyph:'♐',from:[11,23],to:[12,21],trait:'新しい世界を知り、可能性を広げる力',element:'火'}
+    ];
+    const moonPhases=[
+      {name:'新月',symbol:'●',light:'月明かりが少なく、始まりを意識しやすい頃',tone:'新しいことを急ぐより、心にある願いを書き出してみて。'},
+      {name:'満ちていく三日月',symbol:'◔',light:'月が少しずつ満ちていく頃',tone:'小さく始めたことを、少しずつ育てていくのに向く頃。'},
+      {name:'上弦の月',symbol:'◐',light:'月の半分が明るく見える頃',tone:'迷いがあるなら、できることをひとつ決めて試してみて。'},
+      {name:'満ちていく月',symbol:'◕',light:'満月へ向かって光が増える頃',tone:'続けていることを整え、周りの力も借りてみましょう。'},
+      {name:'満月',symbol:'○',light:'月が明るく丸く見える頃',tone:'ここまでの歩みを振り返り、実ったことに気づく頃。'},
+      {name:'欠けていく月',symbol:'◕',light:'満月を過ぎ、月の光がゆるやかに減る頃',tone:'抱え込んでいることを少し整理し、余白を取り戻すとき。'},
+      {name:'下弦の月',symbol:'◑',light:'月が半分ほど欠けて見える頃',tone:'必要なものと手放せるものを見分ける機会に。'},
+      {name:'細くなる月',symbol:'◕',light:'新月へ向かって光が細くなる頃',tone:'休息をとり、次の始まりに向けて整えましょう。'}
+    ];
+    const readingMatrix={
+      '山羊座':{
+        '今日の全体運':['きちんと進めたい気持ちが強まりそうです。予定を詰めるより、ひとつ終えたら区切ることで、集中力を保ちやすくなります。','今日の予定に10分の余白をひとつ入れて。'],
+        '恋愛':['相手のために先回りして動きたくなるかも。今日は解決策を急ぐより、相手が何を望んでいるか聞くことが近さにつながりそうです。','「どうしたい？」と一度相手に尋ねてみましょう。'],
+        '仕事':['責任感から抱え込みやすい日です。優先順位を共有すれば、あなたが担う範囲も見えやすくなります。','今日中に必要なことと、明日でもよいことを分けて。'],
+        '人間関係':['頼られて断りにくいときこそ、自分の余力も大切にしてください。できることを具体的に伝えると、お互いに無理のない形を探せそうです。','引き受ける前に、使える時間を確かめてみて。']},
+      '水瓶座':{
+        '今日の全体運':['新しい方法を試す発想が浮かびそうです。周囲に伝えるときは、結論だけでなく「何がよくなるか」も添えると協力を得やすくなります。','思いついた工夫を、まず小さく試してみて。'],
+        '恋愛':['自分らしい距離感を保ちたい日です。連絡の頻度や過ごし方に違いがあれば、正解を決めずにお互いの心地よさを話してみて。','相手に合わせすぎず、自分の希望も一つ伝えて。'],
+        '仕事':['慣例に疑問を持つ視点が役立ちそうです。大きく変える前に、手間を減らせる一か所から提案すると進みやすくなります。','改善できそうな手順を一つだけ書き出して。'],
+        '人間関係':['考えの違いを面白がれる日です。ただ、相手が共感を求めている場面では、意見より先に気持ちを受け止めると会話が深まりそうです。','助言の前に「それは大変だったね」と伝えてみて。']},
+      '魚座':{
+        '今日の全体運':['人の気分に気づきやすいぶん、自分の疲れを後回しにしないように。心地よい環境を整えると、想像力をよい形で使えそうです。','少し静かな時間をつくり、気分を確かめて。'],
+        '恋愛':['相手の言葉の裏を考えすぎたら、想像と事実を分けてみて。やさしい率直さで尋ねると、思い込みがほどけるきっかけになりそうです。','気になることを、責めない質問にして伝えてみて。'],
+        '仕事':['ひらめきや共感力を活かせる日です。思いつきを頭の中だけに置かず、箇条書きにすると、周りにも伝わる形になっていきます。','浮かんだ案を三行でメモしてみましょう。'],
+        '人間関係':['相手の気持ちに寄り添える日ですが、すべてを引き受けなくて大丈夫です。聞くことと解決することを分けると、やさしさを保ちやすくなります。','「話を聞いてほしい？一緒に考えたい？」と確認して。']},
+      '牡羊座':{
+        '今日の全体運':['動き出す勢いが出やすい日です。急いで全部に手を広げるより、最初の一歩を決めると力を活かせます。','いちばん気になることに、まず10分取り組んで。'],
+        '恋愛':['気持ちを伝える勇気が出そうです。相手の返事を急がせず、自分の思いを短く率直に伝えると、自然な会話につながります。','伝えたいことを一つに絞って言葉にしてみて。'],
+        '仕事':['先頭に立って進める力が頼りになります。周りのペースも確認してから動くと、あなたのスピードがチームの前進につながりそうです。','着手前に関係者へ一言共有して。'],
+        '人間関係':['率直な言葉が誤解を解く助けになりそうです。強く聞こえないよう、相手の事情を尋ねるひと言を添えてみてください。','自分の意見の前に、相手の考えを一つ聞いてみましょう。']},
+      '牡牛座':{
+        '今日の全体運':['慣れたやり方や確かな手応えが支えになる日です。変化を急がず、心地よさと必要性の両方を確かめながら選ぶと納得しやすそうです。','身の回りをひとつ整えて、落ち着く場所を作って。'],
+        '恋愛':['安心できる関係を育てたい気持ちが高まりそうです。言葉だけでなく、二人でゆっくり過ごす時間を作るのもよいきっかけになります。','一緒に楽しめることを一つ提案してみて。'],
+        '仕事':['丁寧さと粘り強さが活きる日です。細部に時間をかけすぎないよう、どこまでできたら十分か先に決めておくと進めやすくなります。','作業の「完了条件」を始める前に決めて。'],
+        '人間関係':['いつもの気配りが相手を安心させそうです。自分の希望を我慢しすぎず、小さなことから共有すると、歩み寄るきっかけになるかもしれません。','「私はこうだとうれしい」と一つ伝えてみましょう。']},
+      '双子座':{
+        '今日の全体運':['情報や会話から刺激を受けやすい日です。気になるものを増やしすぎず、今の自分に役立つ一つを選ぶと、好奇心が形になりそうです。','読みかけ・見かけた情報を一つだけ深掘りして。'],
+        '恋愛':['軽やかな会話が距離を縮めるきっかけに。話題を次々変えるより、一つの話を少し掘り下げると相手の意外な一面に気づけそうです。','相手の話に、もう一つ質問を重ねてみて。'],
+        '仕事':['複数の作業を行き来しやすい日です。切り替えのたびに時間がかかるなら、短い時間だけ一つに集中すると進捗を感じられます。','通知を止めて、ひとつの作業を15分だけ進めて。'],
+        '人間関係':['話題をつなぐ力が役立ちそうです。相手の話を別の人に広げる前に、本人が共有してよいと思っているか配慮すると信頼が深まります。','聞いた話を広める前に、共有してよいか確認して。']},
+      '蟹座':{
+        '今日の全体運':['身近な人や場所を大切にしたくなる日です。周りを気づかうのと同じくらい、自分が安心できる環境も整えておくと落ち着いて過ごせます。','温かい飲み物を片手に、ひと息ついてみて。'],
+        '恋愛':['相手を大切に思う気持ちが行動に表れやすい日です。察してもらうのを待つより、してほしいことを穏やかに伝えるとすれ違いを減らせそうです。','望んでいることを具体的に一つ言葉にして。'],
+        '仕事':['チームの様子に気づく力が助けになります。全員の気持ちを背負いすぎないよう、役割や期限を確認して自分の担当に集中しましょう。','自分が今日対応する範囲を確認しておいて。'],
+        '人間関係':['親しい人の変化に気づいたら、決めつけずに声をかけてみて。相手が話したくない場合は、その気持ちも尊重すると安心につながります。','「話したくなったら聞くよ」と伝えてみましょう。']},
+      '獅子座':{
+        '今日の全体運':['自分の考えを表に出す力が高まりそうです。注目を集めることだけでなく、誰かと喜びを分かち合うことにも目を向けると満足感が増します。','頑張ったことを一つ、誰かと共有してみて。'],
+        '恋愛':['明るく誘うことで楽しい時間が生まれそうです。相手の好みや都合も聞いて一緒に決めると、二人らしい過ごし方が見つかります。','自分の希望と相手の希望を一つずつ出し合って。'],
+        '仕事':['アイデアを提案するきっかけが見つかるかもしれません。自分の成果を伝えるとき、協力してくれた人にも触れると、次の挑戦への応援を得やすくなります。','提案に「誰にどんな助けになるか」を添えてみて。'],
+        '人間関係':['場を盛り上げる力が活きそうです。今日は聞き役に回る時間も少し作ると、相手の魅力や思いに気づけて関係が深まりそうです。','会話の中で、相手の話を最後まで聞く時間を作って。']},
+      '乙女座':{
+        '今日の全体運':['小さな違和感を整える力が役立つ日です。完璧に仕上げることにこだわりすぎず、まず十分な状態まで進めると気持ちに余裕が生まれます。','気になっている場所を一か所だけ片づけて。'],
+        '恋愛':['相手の細かな変化に気づけそうです。直してほしい点を指摘する前に、よかったことも言葉にすると、気持ちが伝わりやすくなります。','感謝していることを一つ、具体的に伝えて。'],
+        '仕事':['段取りや確認の丁寧さを活かせる場面がありそうです。細部を見直すときは、重要な項目から順に見ると整理しやすいでしょう。','提出前に確認したい点を三つまで書き出して。'],
+        '人間関係':['相手の困りごとを具体的に手伝える日です。相手が求めていることと自分ができることをすり合わせると、過剰な負担を避けられます。','自分が手伝える範囲を、具体的に伝えてみて。']},
+      '天秤座':{
+        '今日の全体運':['複数の選択肢を比べる視点が冴えそうです。全員が満足する答えを探し続けず、自分にとって大切な基準を一つ置くと選びやすくなります。','決めるときの優先条件を一つ決めてみて。'],
+        '恋愛':['相手とのバランスを整えたい日です。相手に合わせるだけでなく、自分が心地よいと思う過ごし方も共有すると、対等な関係を育てやすくなります。','二人とも心地よく過ごせた時間を、一緒に振り返ってみて。'],
+        '仕事':['調整役としての力が発揮されそうです。意見が割れたら、共通している目的を確認すると、折り合える点を見つけやすくなります。','話し合いの最初に、共通のゴールを確認して。'],
+        '人間関係':['公平に接しようとする姿勢が信頼につながります。どちらかの味方を急ぐより、まずそれぞれの話を聞く時間を持つとよさそうです。','判断を伝える前に、両方の話を一度聞いてみて。']},
+      '蠍座':{
+        '今日の全体運':['ひとつのことを深く掘り下げる集中力を活かせそうです。考えが堂々巡りしたら、信頼できる人の視点を借りると整理が進みそうです。','頭から離れないことを書き出し、事実と想像に分けて。'],
+        '恋愛':['本音を確かめたくなる日です。答えを急いで引き出すより、自分の不安や希望を先に伝えると、落ち着いた対話につながりそうです。','気持ちを「私はこう感じた」と伝えてみましょう。'],
+        '仕事':['一つの課題に粘り強く向き合う姿勢を活かしたい日です。一人で抱えるより、途中経過を共有すると、必要な支援や別の手がかりが見つかるかもしれません。','完成前でも、現状を一度共有してみて。'],
+        '人間関係':['信頼を大切にする気持ちが強まりそうです。相手の言葉を深読みしすぎたら、確かめられることを落ち着いて質問してみてください。','気になっている点を一つ、率直に確認してみて。']},
+      '射手座':{
+        '今日の全体運':['新しいことに目が向き、視野が広がりそうです。興味を追いかける前に、今の予定や体力を確認すると、楽しみを無理なく続けられます。','試してみたいことを一つ選び、最初の手順を調べて。'],
+        '恋愛':['一緒に新しい体験をすると会話が弾みそうです。いつかの旅行のような大きな計画だけでなく、今日できる小さな楽しみを提案すると実現しやすくなります。','近いうちに一緒にしたいことを一つ提案して。'],
+        '仕事':['大きな方向性を考える力が活きる日です。実現までの道のりを小さな段階に分けると、周囲も参加しやすくなります。','目標を今週できる一歩に分けてみましょう。'],
+        '人間関係':['率直な意見が新しい話題を生みそうです。自分の考えを伝えたら、相手の背景や大切にしていることも聞いてみると理解が広がります。','意見の違いについて、理由を尋ねてみて。']}
+    };
+    const date=new Date();document.getElementById('date').textContent=new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'}).format(date);
+    const $=id=>document.getElementById(id),mem=new Map();let selectedTheme='今日の全体運',activeSign=null,activeMoon=null;
+    function get(k){try{return localStorage.getItem(k)}catch{return mem.get(k)||null}}function put(k,v){try{localStorage.setItem(k,v)}catch{mem.set(k,v)}}
+    function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
+    function populate(){for(let m=1;m<=12;m++)$('month').add(new Option(`${m}月`,m));fillDays();$('month').onchange=fillDays}
+    function fillDays(){const m=Number($('month').value||1),days=new Date(2000,m,0).getDate(),old=Number($('day').value||1);$('day').innerHTML='';for(let d=1;d<=days;d++)$('day').add(new Option(`${d}日`,d));$('day').value=String(Math.min(old,days))}
+    function zodiac(m,d){return signs.find(s=>{const n=m*100+d,a=s.from[0]*100+s.from[1],b=s.to[0]*100+s.to[1];return a<=b?n>=a&&n<=b:n>=a||n<=b})}
+    function moonFor(date){const jd=date.getTime()/86400000+2440587.5,age=((jd-2451550.1)%29.530588853+29.530588853)%29.530588853,phase=Math.floor((age/29.530588853)*8+.5)%8,illum=(1-Math.cos(2*Math.PI*age/29.530588853))/2;return {...moonPhases[phase],illumination:Math.round(illum*100)}}
+    activeMoon=moonFor(date);$('moonSymbol').textContent=activeMoon.symbol;$('moonName').textContent=activeMoon.name;$('moonIllumination').textContent=`月の明るさの目安 ${activeMoon.illumination}% · ${activeMoon.light}`;
+    function setBirthday(m,d){activeSign=zodiac(m,d);put('hoshiBirthday',JSON.stringify({m,d}));$('birthForm').style.display='none';$('privacy').style.display='none';$('profile').classList.add('show');$('profileSign').textContent=`${activeSign.glyph} ${activeSign.name}`;$('profileBirth').textContent=`${m}月${d}日生まれ · 太陽星座`;$('readBtn').disabled=false;$('readBtn').textContent='今日の星読みを見る';}
+    const reflectionPrompts={'今日の全体運':'今日、自分のペースを守るために何を一つ選べそうですか？','恋愛':'相手に伝えたいことと、自分が大切にしたい距離感は何ですか？','仕事':'今日、終わりの目安を決めて進めたいことは何ですか？','人間関係':'相手を気づかいながら、自分の希望も伝えるにはどうしたらよさそうですか？'};
+    function showReading(){if(!activeSign){toast('誕生日を登録してください');return}const entry=readingMatrix[activeSign.name]?.[selectedTheme];if(!entry){toast('このテーマの読み解きを準備中です');return}$('empty').style.display='none';$('result').classList.add('show');$('zodiacSymbol').textContent=activeSign.glyph;$('resLabel').textContent=`${activeSign.name} · ${selectedTheme}`;$('resTitle').textContent=`${activeMoon.name}と読む、今日の${selectedTheme}`;$('signTrait').textContent=activeSign.trait+'。この持ち味を、今日の選択を考える視点として添えています。';$('moonInsight').textContent=`${activeMoon.light}。${activeMoon.tone}`;$('themeHeading').textContent=`${selectedTheme}の読み解き`;$('reading').textContent=entry[0];$('whyText').textContent=`誕生日から${activeSign.name}（太陽星座）を判定し、星座の持ち味、今日の月相「${activeMoon.name}」、選んだテーマ「${selectedTheme}」の順に重ねて読んでいます。月相は暦からの概算です。`;$('advice').textContent=entry[1];$('reflection').textContent=reflectionPrompts[selectedTheme]||reflectionPrompts['今日の全体運'];$('share').classList.add('show');saveHistory();}
+    function saveHistory(){let h=[];try{h=JSON.parse(get('hoshiHistory')||'[]')}catch{}const key=new Intl.DateTimeFormat('ja-JP',{month:'numeric',day:'numeric'}).format(date);h=h.filter(x=>x.key!==key);h.unshift({key,sign:activeSign.name,moon:activeMoon.name});put('hoshiHistory',JSON.stringify(h.slice(0,7)));renderHistory()}
+    function renderHistory(){let h=[];try{h=JSON.parse(get('hoshiHistory')||'[]')}catch{}if(!h.length)return;$('history').classList.add('show');$('historyList').innerHTML=h.map(x=>`<span class="chip">${x.key} · ${x.sign} · ${x.moon}</span>`).join('')}
+    populate();document.querySelectorAll('.topic').forEach(b=>b.onclick=()=>{document.querySelectorAll('.topic').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectedTheme=b.dataset.topic;$('result').classList.remove('show');$('empty').style.display='block';$('share').classList.remove('show')});
+    $('saveBirth').onclick=()=>{const m=Number($('month').value),d=Number($('day').value);if(!m||!d){toast('月日を選んでください');return}setBirthday(m,d)};
+    $('editBirth').onclick=()=>{$('birthForm').style.display='flex';$('privacy').style.display='block';$('profile').classList.remove('show')};
+    $('readBtn').onclick=showReading;
+    function drawWrapped(ctx,text,x,y,maxWidth,lineHeight,maxLines=8){let line='',count=0;for(const char of text){if(ctx.measureText(line+char).width>maxWidth&&line){ctx.fillText(line,x,y);line=char;y+=lineHeight;count++;if(count>=maxLines)return y} else line+=char}if(line)ctx.fillText(line,x,y);return y+lineHeight}
+    function makeShareImage(){const c=document.createElement('canvas');c.width=1080;c.height=1350;const ctx=c.getContext('2d');const g=ctx.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#302738');g.addColorStop(.55,'#1d1a22');g.addColorStop(1,'#141218');ctx.fillStyle=g;ctx.fillRect(0,0,c.width,c.height);ctx.strokeStyle='#d8b77899';ctx.lineWidth=2;ctx.strokeRect(36,36,1008,1278);ctx.strokeStyle='#d8b77844';ctx.strokeRect(54,54,972,1242);for(let i=0;i<70;i++){const x=(i*197+71)%1080,y=(i*313+43)%1350;ctx.fillStyle=i%5===0?'#e8d3a8aa':'#d8b77855';ctx.beginPath();ctx.arc(x,y,i%5===0?2.2:1.2,0,Math.PI*2);ctx.fill()}
+      const today=new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'}).format(new Date());ctx.textAlign='left';ctx.fillStyle='#e7d4a8';ctx.font='500 34px sans-serif';ctx.fillText('✧  星と日々',82,119);ctx.textAlign='right';ctx.fillStyle='#b4aab8';ctx.font='26px sans-serif';ctx.fillText(today,996,119);ctx.textAlign='left';ctx.fillStyle='#d8b778';ctx.font='22px sans-serif';ctx.letterSpacing='7px';ctx.fillText('YOUR DAILY SKY',84,220);ctx.letterSpacing='0px';ctx.fillStyle='#f4e8d2';ctx.font='500 68px serif';ctx.fillText(`${activeSign.glyph} ${activeSign.name}`,82,330);ctx.fillStyle='#c7b9d3';ctx.font='28px sans-serif';ctx.fillText(`${selectedTheme}  ·  ${activeMoon.name}`,86,385);ctx.strokeStyle='#d8b77877';ctx.beginPath();ctx.moveTo(84,435);ctx.lineTo(996,435);ctx.stroke();ctx.fillStyle='#b6a4d8';ctx.font='23px sans-serif';ctx.fillText('今日の月相',86,485);ctx.fillStyle='#ddd4df';ctx.font='27px serif';const moonEnd=drawWrapped(ctx,$('moonInsight').textContent,86,530,900,43,2);ctx.fillStyle='#b6a4d8';ctx.font='23px sans-serif';ctx.fillText('星座とテーマの読み解き',86,moonEnd+25);ctx.fillStyle='#eee5ed';ctx.font='32px serif';const end=drawWrapped(ctx,$('reading').textContent,86,moonEnd+70,900,52,4);ctx.fillStyle='#d8b778';ctx.font='22px sans-serif';ctx.fillText('TODAY’S SMALL HINT',86,end+27);ctx.fillStyle='#f1dfbd';ctx.font='31px serif';const adviceEnd=drawWrapped(ctx,$('advice').textContent,86,end+83,900,53,3);ctx.fillStyle='#9d93a0';ctx.font='21px sans-serif';ctx.fillText('星座と今日の月相から読む、気持ちを整えるヒント',86,Math.min(1240,adviceEnd+34));return c}
+    $('share').onclick=async()=>{try{const canvas=makeShareImage();const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob){toast('画像を作れませんでした');return}const file=new File([blob],'hoshi-to-hibi.png',{type:'image/png'});if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'今日の星読み — 星と日々'})}else{const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hoshi-to-hibi.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('星読みカード画像を保存しました')}}catch(e){if(e.name!=='AbortError')toast('画像を共有できませんでした')}};
+    try{const saved=JSON.parse(get('hoshiBirthday')||'null');if(saved&&saved.m&&saved.d)setBirthday(saved.m,saved.d)}catch{}renderHistory();
+  </script>
+</body>
+</html>
